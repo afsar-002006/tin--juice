@@ -1,0 +1,141 @@
+:root {
+  --paper: #f2ece1;
+  --ink: #16120e;
+  --accent: #d23a22;
+  --deep: #781d0f;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-inter-tight), system-ui, -apple-system, sans-serif;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Hidden 100vh probe for stable mobile viewport height */
+.vh-probe {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 100svh;
+  pointer-events: none;
+  visibility: hidden;
+  z-index: -1;
+}
+
+/* Film grain overlay (hidden on phones) */
+.film-grain {
+  position: fixed;
+  inset: -40%;
+  width: 180%;
+  height: 180%;
+  pointer-events: none;
+  z-index: 65;
+  opacity: 0.042;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode: multiply;
+}
+
+@media (max-width: 767px) {
+  .film-grain {
+    display: none;
+  }
+}
+
+/* Velocity-skewed & stretched giant display type */
+[data-vstretch] {
+  --vskew: 0deg;
+  --vst: 0;
+  --vbase: 100;
+  display: inline-block;
+  font-family: var(--font-anybody), sans-serif;
+  font-variation-settings: "wdth" calc(var(--vbase) + var(--vst));
+  transform: skewX(var(--vskew));
+  will-change: transform;
+}
+
+/* Ink texture mask for giant headlines */
+.ink-textured {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='200'%3E%3Crect width='100%25' height='100%25' fill='white'/%3E%3Ccircle cx='42' cy='38' r='5' fill='black' fill-opacity='0.55'/%3E%3Ccircle cx='115' cy='92' r='8' fill='black' fill-opacity='0.4'/%3E%3Ccircle cx='188' cy='46' r='6' fill='black' fill-opacity='0.5'/%3E%3Ccircle cx='248' cy='135' r='9' fill='black' fill-opacity='0.45'/%3E%3Ccircle cx='312' cy='62' r='5' fill='black' fill-opacity='0.5'/%3E%3Ccircle cx='80' cy='158' r='7' fill='black' fill-opacity='0.4'/%3E%3Ccircle cx='205' cy='168' r='4' fill='black' fill-opacity='0.6'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='200'%3E%3Crect width='100%25' height='100%25' fill='white'/%3E%3Ccircle cx='42' cy='38' r='5' fill='black' fill-opacity='0.55'/%3E%3Ccircle cx='115' cy='92' r='8' fill='black' fill-opacity='0.4'/%3E%3Ccircle cx='188' cy='46' r='6' fill='black' fill-opacity='0.5'/%3E%3Ccircle cx='248' cy='135' r='9' fill='black' fill-opacity='0.45'/%3E%3Ccircle cx='312' cy='62' r='5' fill='black' fill-opacity='0.5'/%3E%3Ccircle cx='80' cy='158' r='7' fill='black' fill-opacity='0.4'/%3E%3Ccircle cx='205' cy='168' r='4' fill='black' fill-opacity='0.6'/%3E%3C/svg%3E");
+  -webkit-mask-size: 280px 160px;
+  mask-size: 280px 160px;
+}
+
+/* Stage layout: back panels sit behind WebGL (z:10), WebGL at z:20, front panels at z:30 */
+.stage-section {
+  position: relative;
+  width: 100%;
+  pointer-events: none;
+}
+
+.stage-back {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  width: 100%;
+  z-index: 10;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.stage-front {
+  position: sticky;
+  top: 0;
+  margin-top: -100svh;
+  height: 100svh;
+  width: 100%;
+  z-index: 30;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.stage-front a,
+.stage-front button,
+.stage-front input,
+.stage-front [data-interactive="true"] {
+  pointer-events: auto;
+}
+
+.section-pill-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(242, 236, 225, 0.9);
+  color: var(--ink);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+}
+
+.section-pill-tag--dark {
+  background: rgba(255, 255, 255, 0.1);
+  color: rgba(242, 236, 225, 0.86);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

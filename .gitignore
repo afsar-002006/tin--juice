@@ -1,0 +1,16 @@
+# Dependencies
+/node_modules
+
+# Next.js build & static export outputs
+/.next/
+/out/
+next-env.d.ts
+*.tsbuildinfo
+
+# Nested cloned playbook repo (playbook docs already tracked in kilnhouse-tin-can-playbook-main/)
+/kilnhouse-tin-can-playbook/
+
+# Misc
+.DS_Store
+*.log
+.env*
