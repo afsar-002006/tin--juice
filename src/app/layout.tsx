@@ -1,66 +1,19 @@
 import type { Metadata, Viewport } from "next";
-import {
-  Anybody,
-  Fraunces,
-  Inter_Tight,
-  Fredoka,
-  Sedgwick_Ave_Display,
-  Big_Shoulders,
-  Instrument_Serif,
-} from "next/font/google";
 import "./globals.css";
 
-const anybody = Anybody({
-  subsets: ["latin"],
-  weight: "variable",
-  axes: ["wdth"],
-  variable: "--font-anybody",
-  display: "swap",
-});
-
-const fraunces = Fraunces({
-  subsets: ["latin"],
-  style: ["normal", "italic"],
-  weight: "variable",
-  variable: "--font-fraunces",
-  display: "swap",
-});
-
-const interTight = Inter_Tight({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-inter-tight",
-  display: "swap",
-});
-
-const fredoka = Fredoka({
-  subsets: ["latin"],
-  weight: ["500", "600", "700"],
-  variable: "--font-fredoka",
-  display: "swap",
-});
-
-const sedgwick = Sedgwick_Ave_Display({
-  subsets: ["latin"],
-  weight: "400",
-  variable: "--font-sedgwick",
-  display: "swap",
-});
-
-const bigShoulders = Big_Shoulders({
-  subsets: ["latin"],
-  weight: ["700", "800", "900"],
-  variable: "--font-big-shoulders",
-  display: "swap",
-});
-
-const instrumentSerif = Instrument_Serif({
-  subsets: ["latin"],
-  style: ["normal", "italic"],
-  weight: "400",
-  variable: "--font-instrument-serif",
-  display: "swap",
-});
+const GOOGLE_FONTS_URL =
+  "https://fonts.googleapis.com/css2?" +
+  [
+    "family=Anybody:wdth,wght@50..150,400..900",
+    "family=Big+Shoulders+Display:wght@700;800;900",
+    "family=Big+Shoulders:wght@700;800;900",
+    "family=Fraunces:ital,wght@0,400..700;1,400..700",
+    "family=Fredoka:wght@500;600;700",
+    "family=Instrument+Serif:ital@0;1",
+    "family=Inter+Tight:wght@400;500;600;700",
+    "family=Sedgwick+Ave+Display",
+  ].join("&") +
+  "&display=swap";
 
 export const viewport: Viewport = {
   width: "device-width",
@@ -80,18 +33,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="en"
-      className={[
-        anybody.variable,
-        fraunces.variable,
-        interTight.variable,
-        fredoka.variable,
-        sedgwick.variable,
-        bigShoulders.variable,
-        instrumentSerif.variable,
-      ].join(" ")}
-    >
+    <html lang="en">
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link rel="stylesheet" href={GOOGLE_FONTS_URL} />
+      </head>
       <body>{children}</body>
     </html>
   );
